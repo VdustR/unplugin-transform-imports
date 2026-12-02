@@ -6,7 +6,7 @@ import { PKG } from "./type";
 import * as babelParser from "@babel/parser";
 import traverse from "@babel/traverse";
 import builtinModules from "builtin-modules";
-import { globSync } from "glob";
+import { globSync } from "glob/raw";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const packageJson = JSON.parse(
