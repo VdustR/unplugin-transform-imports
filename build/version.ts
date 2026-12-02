@@ -1,6 +1,6 @@
 import cac from "cac";
 import fs from "fs-extra";
-import { globSync } from "glob";
+import { globSync } from "glob/raw";
 import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
 

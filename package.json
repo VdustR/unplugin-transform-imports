@@ -27,7 +27,7 @@
     "cac": "^6.7.14",
     "fs-extra": "^11.4.0",
     "glob": "^14.0.6",
-    "minimatch": "^10.2.6",
+    "minimatch": "^11.0.10",
     "mkdirp": "^3.0.1",
     "rollup": "^4.63.1",
     "rollup-plugin-typescript2": "^0.37.0",

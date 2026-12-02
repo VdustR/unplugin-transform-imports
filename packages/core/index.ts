@@ -1,6 +1,6 @@
 import { createUnplugin } from "unplugin";
 import { resolve } from "path";
-import * as minimatch from "minimatch";
+import { Minimatch } from "minimatch";
 import type { TransformImportsOptions } from "./type";
 import transformImport from "./transformImports";
 import type { SourceMap } from "rollup";
@@ -8,9 +8,7 @@ import type { SourceMap } from "rollup";
 const defaultCwd = process.cwd();
 
 function compilePatterns(patterns: string[], cwd: string) {
-  return patterns
-    .map((pattern) => minimatch.makeRe(resolve(cwd, pattern)))
-    .filter((pattern): pattern is RegExp => pattern !== false);
+  return patterns.map((pattern) => new Minimatch(resolve(cwd, pattern)));
 }
 
 const transformImports = createUnplugin(
@@ -35,8 +33,8 @@ const transformImports = createUnplugin(
       enforce,
       transformInclude(id) {
         return (
-          includesPatterns.some((pattern) => pattern.test(id)) &&
-          !excludesPatterns.some((pattern) => pattern.test(id))
+          includesPatterns.some((pattern) => pattern.match(id)) &&
+          !excludesPatterns.some((pattern) => pattern.match(id))
         );
       },
       async transform(code) {
